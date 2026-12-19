@@ -1,0 +1,7 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { roster, seed, award, credited, balanceOf, rankMembers, raid } from "../src/ledger.ts";
+test("opening balance, participation and loot sum correctly",()=>{ assert.equal(balanceOf("rook",seed),103); assert.equal(balanceOf("mica",seed),113); });
+test("awards change only participating balances and keep a single audit event",()=>{const result=award(seed,["aster","mica"]); assert.equal(result.length,seed.length+1); assert.deepEqual(result[0].members,["aster","mica"]); assert.equal(balanceOf("aster",result)-balanceOf("aster",seed),20); assert.equal(balanceOf("thorn",result),balanceOf("thorn",seed));});
+test("repeat, unknown or empty requests cannot issue extra credit",()=>{const first=award(seed,["mica","mica","not-a-member"]); assert.deepEqual(first[0].members,["mica"]); assert.equal(award(first,["mica"]),first); assert.equal(award(first,[]),first); assert.equal(award(first,["unknown"]),first); const next=award(first,["mica","thorn"]); assert.deepEqual(next[0].members,["thorn"]); assert.deepEqual([...credited(next)].sort(),["mica","thorn"]); });
+test("all members can earn points only once, rankings use the updated ledger",()=>{const result=award(seed,roster.map(p=>p.id));assert.equal(credited(result).size,roster.length);const ranked=rankMembers(result);assert.equal(ranked[0].rank,1);assert.equal(ranked[0].balance,rankMembers(seed)[0].balance+raid.reward);assert.ok(ranked.every((x,i)=>i===0||ranked[i-1].balance>=x.balance));assert.equal(credited(seed).size,0);});

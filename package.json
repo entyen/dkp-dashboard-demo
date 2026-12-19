@@ -1,0 +1,28 @@
+{
+  "name": "tallykeep-raid-ledger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A fictional raid-points ledger for a browser-only portfolio demo.",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "build": "npm run typecheck && vite build --base=./",
+    "preview": "vite preview",
+    "pages": "npm run typecheck && vite build --base=./ --outDir docs --emptyOutDir"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}
